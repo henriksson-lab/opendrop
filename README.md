@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon.svg" width="140" alt="Tiselius logo"></p>
+
 # Tiselius
 
 An open-source, cross-platform GUI to control UV-Vis spectrophotometers
