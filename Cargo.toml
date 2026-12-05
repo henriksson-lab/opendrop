@@ -83,10 +83,12 @@ long_description = """\
 Tiselius is an open-source desktop GUI reimplementation of the software for the \
 Thermo Scientific NanoDrop ND-1000 microvolume spectrophotometer."""
 copyright = "2026, Tiselius contributors"
+# cargo-bundle maps each PNG to an icns slot by pixel size; at 1x the largest
+# slot is 512x512, so a plain 1024x1024 PNG has no matching type and fails the
+# bundle ("No matching IconType"). Keep this list to 1x sizes <= 512.
 icon = [
     "assets/icon-32.png",
     "assets/icon-128.png",
     "assets/icon-256.png",
     "assets/icon-512.png",
-    "assets/icon-1024.png",
 ]
