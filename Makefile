@@ -95,7 +95,7 @@ clean: ## Remove build artifacts and dist/
 icons: ## Re-render assets/icon-*.png from assets/icon.svg
 	@command -v convert >/dev/null 2>&1 || { echo "ERROR: ImageMagick 'convert' not found"; exit 1; }
 	@for s in 32 64 128 256 512 1024; do \
-		convert -background none -density 384 assets/icon.svg -resize $${s}x$${s} assets/icon-$${s}.png && \
+		convert -background none -density 384 assets/icon.svg -resize $${s}x$${s} -depth 8 PNG32:assets/icon-$${s}.png && \
 		echo "rendered assets/icon-$${s}.png"; \
 	done
 

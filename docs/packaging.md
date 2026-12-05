@@ -76,6 +76,10 @@ the `assets/icon-*.png` set, and writes `Info.plist`. `make dmg` then calls
 `hdiutil` to produce a compressed `.dmg`. On non-macOS hosts these targets no-op
 with an explanatory message.
 
+The icon PNGs must be 8-bit RGBA: cargo-bundle's icns encoder rejects 16-bit
+PNGs ("unsupported ColorType: Rgba16"). `make icons` writes `PNG32:` for this
+reason; check with `file assets/icon-*.png` if you render them another way.
+
 The bundle is **unsigned / un-notarized**, so Gatekeeper will warn on first run.
 For distribution, sign and notarize afterwards:
 
