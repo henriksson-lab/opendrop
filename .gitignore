@@ -1,0 +1,8 @@
+/target
+/dist
+**/*.rs.bk
+Cargo.lock.orig
+.DS_Store
+
+# Vendor software kept locally for protocol research; never commit.
+/ext_software/

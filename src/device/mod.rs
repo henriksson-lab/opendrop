@@ -1,8 +1,7 @@
 //! The spectrometer abstraction for Tiselius.
 //!
 //! Callers talk to hardware only through the [`Spectrometer`] trait, so the
-//! synthetic [`mock`] backend and the future real [`usb2000`] backend are fully
-//! swappable.
+//! synthetic [`mock`] backend and real-device placeholders are fully swappable.
 
 use crate::measure::Spectrum;
 
@@ -70,5 +69,6 @@ pub trait Spectrometer {
     fn measure(&mut self) -> Result<Spectrum, DeviceError>;
 }
 
+pub mod detect;
 pub mod mock;
 pub mod usb2000;

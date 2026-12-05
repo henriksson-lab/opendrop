@@ -35,8 +35,9 @@ slint-build = { version = "1.17", optional = true }
 default = ["gui"]
 # The desktop GUI + the `tiselius` binary. Disable to use Tiselius as a library.
 gui = ["dep:slint", "dep:slint-build", "dep:anyhow", "dep:printpdf", "dep:rfd"]
-# The real Ocean Optics USB2000 hardware backend (stub until a device capture
-# confirms the byte protocol; see docs/usb_protocol_findings.md).
+# The real Ocean Optics USB2000 hardware backend for NanoDrop ND-1000. Still a
+# stub until an ND-1000 capture confirms the byte protocol; NanoDrop Lite Plus
+# captures show a different CDC ACM device (see docs/usb_protocol_findings.md).
 usb2000 = []
 
 # ---------------------------------------------------------------------------

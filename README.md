@@ -11,6 +11,19 @@ An open-source, cross-platform GUI to control UV-Vis spectrophotometers
 
 **Still being developed**
 
+## Compatibility
+
+| Model | Status |
+|-------|--------|
+| Ultra/UltraC/Ultra FL/UltraC FL | WIP |
+| One/Oneᶜ | WIP |
+| Eight | WIP |
+| Lite Plus | WIP |
+| 3300 | WIP |
+| 2000/2000c | WIP |
+| 8000 | WIP |
+| 1000 | WIP |
+
 ## Screenshot
 
 A single window: a measurement toolbar, an overlaid spectrum plot, and a table

@@ -20,6 +20,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::Duration;
 
+use tiselius::device::detect::{detect_connected, UnsupportedSpectrometer};
 use slint::{Color, ModelRc, Timer, VecModel};
 use tiselius::device::mock::MockSpectrometer;
 use tiselius::device::{DeviceError, Spectrometer};
@@ -153,7 +154,7 @@ impl AppState {
 fn main() -> anyhow::Result<()> {
     let ui = AppWindow::new()?;
 
-    let device: Box<dyn Spectrometer> = Box::new(MockSpectrometer::new());
+    let (device, using_mock) = open_device();
     let info = device.info();
     let has_blank = device.has_blank();
     ui.set_device_text(format!("{} · {} · {}", info.model, info.serial, info.config).into());
@@ -169,9 +170,15 @@ fn main() -> anyhow::Result<()> {
 
     ui.set_has_blank(has_blank);
 
-    // Open populated with a few representative demo samples.
-    seed_demo(&state);
-    ui.set_status_text(if state.borrow().samples.is_empty() {
+    // Open populated with a few representative demo samples only when no real
+    // instrument was detected and the mock backend is active.
+    if using_mock {
+        seed_demo(&state);
+    }
+    ui.set_status_text(if !using_mock {
+        "Detected hardware. Blank/Measure will work when its command protocol is implemented."
+            .into()
+    } else if state.borrow().samples.is_empty() {
         "Click Blank to record a reference, then Measure.".into()
     } else {
         "Loaded demo samples. Select rows to overlay them on the plot, or Blank to start a run."
@@ -470,6 +477,13 @@ fn main() -> anyhow::Result<()> {
 
     ui.run()?;
     Ok(())
+}
+
+fn open_device() -> (Box<dyn Spectrometer>, bool) {
+    match detect_connected() {
+        Some(device) => (Box::new(UnsupportedSpectrometer::new(device)), false),
+        None => (Box::new(MockSpectrometer::new()), true),
+    }
 }
 
 /// Seed a few representative demo samples so the app opens populated (and to
