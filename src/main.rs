@@ -20,8 +20,8 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::Duration;
 
-use tiselius::device::detect::{detect_connected, UnsupportedSpectrometer};
 use slint::{Color, ModelRc, Timer, VecModel};
+use tiselius::device::detect::{detect_connected, UnsupportedSpectrometer};
 use tiselius::device::mock::MockSpectrometer;
 use tiselius::device::{DeviceError, Spectrometer};
 use tiselius::measure::calc::{nucleic_acid, NucleicAcidResult, SampleType};
